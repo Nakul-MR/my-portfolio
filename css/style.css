@@ -857,9 +857,9 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: clamp(2.35rem, 7.2vw, 5.45rem);
+  font-size: clamp(2.25rem, 5.8vw, 4.35rem);
   font-weight: 600;
-  line-height: 1.03;
+  line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text-light);
 }
@@ -909,20 +909,62 @@ button {
   gap: 1rem;
 }
 
-/* Rotating Circular Text Element */
+/* Hero Profile Portrait & Rotating Circular Text Element */
 .hero-aside {
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.hero-portrait {
+  position: relative;
+  width: min(100%, 245px);
+}
+
+.hero-portrait__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--border-bronze);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+}
+
+.hero-portrait__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.03) saturate(0.92);
+  transition: transform 620ms var(--ease-out), filter 420ms ease;
+}
+
+.hero-portrait:hover .hero-portrait__img {
+  transform: scale(1.03);
+  filter: contrast(1.05) saturate(1);
 }
 
 .circular-badge {
   position: relative;
-  width: 148px;
-  height: 148px;
+  width: 112px;
+  height: 112px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-bronze);
+  background-color: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-portrait__badge {
+  position: absolute;
+  right: -34px;
+  bottom: -24px;
+  z-index: 2;
 }
 
 .circular-badge__svg {
@@ -941,8 +983,8 @@ button {
 
 .circular-badge__center {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--border-bronze);
   display: grid;
@@ -1019,17 +1061,30 @@ button {
 
 @media (min-width: 960px) {
   .hero-main-grid {
-    grid-template-columns: minmax(0, 1.6fr) auto;
-    align-items: end;
+    grid-template-columns: minmax(0, 1.55fr) auto;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .hero-aside {
     flex-direction: column;
     align-items: flex-end;
     text-align: right;
+    padding-right: 28px;
+  }
+
+  .hero-portrait {
+    width: 265px;
+  }
+
+  .hero-portrait__badge {
+    left: -46px;
+    right: auto;
+    bottom: -26px;
   }
 
   .hero-coords {
+    margin-top: 1.35rem;
     border-left: none;
     border-right: 1px solid var(--border-bronze);
     padding-left: 0;
@@ -1074,7 +1129,103 @@ button {
 .about-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2.25rem, 5vw, 4rem);
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: start;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+/* Profile Portrait Frame */
+.profile-portrait {
+  margin: 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.profile-portrait__frame,
+.experience-media__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-bronze);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+}
+
+.profile-portrait__frame {
+  aspect-ratio: 4 / 5;
+}
+
+.profile-portrait__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.03) saturate(0.92);
+  transition: transform 620ms var(--ease-out), filter 420ms ease;
+}
+
+.profile-portrait:hover .profile-portrait__img {
+  transform: scale(1.03);
+  filter: contrast(1.05) saturate(1);
+}
+
+/* Subtle Architectural Corner Accents */
+.media-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border-color: var(--accent-bronze);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.9;
+}
+
+.media-corner--tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.media-corner--br {
+  right: 10px;
+  bottom: 10px;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.profile-portrait__caption,
+.experience-media__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-portrait__name,
+.experience-media__label {
+  color: var(--accent-bronze);
+  font-weight: 600;
+}
+
+.profile-portrait__meta,
+.experience-media__meta {
+  color: var(--accent-taupe);
+  text-align: right;
 }
 
 .about-narrative {
@@ -1191,10 +1342,29 @@ button {
   color: var(--accent-taupe);
 }
 
-@media (min-width: 900px) {
+.about-cards .info-card {
+  padding: 1.35rem;
+}
+
+.about-cards .info-card__title {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .about-cards {
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
   .about-layout {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
     align-items: start;
+  }
+
+  .profile-portrait {
+    max-width: none;
   }
 }
 
@@ -1463,6 +1633,48 @@ button {
   font-size: 0.88rem;
   font-style: italic;
   color: var(--text-muted);
+}
+
+/* Experience Card Media Layout */
+.timeline-card--with-media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: center;
+}
+
+.timeline-card__content {
+  min-width: 0;
+}
+
+.experience-media {
+  margin: 0;
+  width: 100%;
+}
+
+.experience-media__frame {
+  aspect-ratio: 4 / 3;
+}
+
+.experience-media__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: contrast(1.03) saturate(0.92);
+  transition: transform 620ms var(--ease-out), filter 420ms ease;
+}
+
+.timeline-card--with-media:hover .experience-media__img {
+  transform: scale(1.03);
+  filter: contrast(1.05) saturate(1);
+}
+
+@media (min-width: 860px) {
+  .timeline-card--with-media {
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  }
 }
 
 /* Additional Info Grid inside Education */
@@ -2085,4 +2297,20 @@ a.contact-list__value:hover {
   .cursor-ring {
     display: none !important;
   }
+}
+
+/* ==========================================================================
+   RESUME DOWNLOAD ACTION
+   ========================================================================== */
+
+.about-resume {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.resume-btn:hover .btn__icon {
+  transform: translateY(2px);
 }

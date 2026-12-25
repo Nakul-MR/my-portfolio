@@ -140,29 +140,50 @@
               <a href="#contact" class="btn btn--secondary">
                 <span>LET'S CONNECT</span>
               </a>
+              <a href="assets/resume/Nakul%20Resume.pdf" class="btn btn--secondary resume-btn" download="Nakul Resume.pdf">
+                <span>DOWNLOAD RESUME</span>
+                <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5V10.5M8 10.5L4.5 7M8 10.5L11.5 7M3 13H13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
             </div>
           </div>
 
-          <!-- Rotating Circular Text Badge & Minimal Architectural Frame -->
-          <div class="hero-aside" aria-hidden="true">
-            <div class="circular-badge">
-              <svg class="circular-badge__svg" viewBox="0 0 160 160" width="160" height="160">
-                <defs>
-                  <path id="circularTextPath" d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
-                </defs>
-                <text class="circular-badge__text">
-                  <textPath href="#circularTextPath" startOffset="0%">
-                    NAKUL KRISHNA MR • SOFTWARE &amp; IT • KOCHI •
-                  </textPath>
-                </text>
-              </svg>
-              <span class="circular-badge__center">
-                <span class="circular-badge__dot"></span>
-              </span>
+          <!-- Profile Portrait, Rotating Circular Text Badge & Coordinates -->
+          <div class="hero-aside">
+            <div class="hero-portrait">
+              <div class="hero-portrait__frame">
+                <img
+                  src="assets/images/profile.jpg"
+                  alt="Nakul Krishna MR"
+                  class="hero-portrait__img"
+                  width="900"
+                  height="1600"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <span class="media-corner media-corner--tl" aria-hidden="true"></span>
+                <span class="media-corner media-corner--br" aria-hidden="true"></span>
+              </div>
+              <div class="circular-badge hero-portrait__badge" aria-hidden="true">
+                <svg class="circular-badge__svg" viewBox="0 0 160 160" width="160" height="160">
+                  <defs>
+                    <path id="circularTextPath" d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
+                  </defs>
+                  <text class="circular-badge__text">
+                    <textPath href="#circularTextPath" startOffset="0%">
+                      NAKUL KRISHNA MR • SOFTWARE &amp; IT • KOCHI •
+                    </textPath>
+                  </text>
+                </svg>
+                <span class="circular-badge__center">
+                  <span class="circular-badge__dot"></span>
+                </span>
+              </div>
             </div>
 
-            <div class="hero-coords">
-              <span>MCA CANDIDATE ’27</span>
+            <div class="hero-coords" aria-hidden="true">
+              <span>MCA CANDIDATE ’28</span>
               <span>BCA ’24</span>
             </div>
           </div>
@@ -189,52 +210,73 @@
         </div>
 
         <div class="about-layout">
-          <div class="about-narrative reveal">
-            <p class="lead-paragraph">
-              I'm Nakul Krishna MR, currently pursuing my Master of Computer Applications at Rajagiri College of Social Sciences.
-            </p>
-            <p>
-              I hold a Bachelor of Computer Applications degree from The Cochin College. My interests include software development, web technologies, database management and problem-solving.
-            </p>
-            <p>
-              I enjoy exploring new technologies, building practical projects and continuously improving my technical skills.
-            </p>
-            <div class="about-focus-strip">
-              <span class="about-focus-strip__label">CAREER FOCUS</span>
-              <span class="about-focus-strip__value">Software Development and IT</span>
+          <figure class="profile-portrait reveal">
+            <div class="profile-portrait__frame">
+              <img
+                src="assets/images/profile.jpg"
+                alt="Portrait of Nakul Krishna MR"
+                class="profile-portrait__img"
+                width="900"
+                height="1600"
+                decoding="async"
+              >
+              <span class="media-corner media-corner--tl" aria-hidden="true"></span>
+              <span class="media-corner media-corner--br" aria-hidden="true"></span>
             </div>
-          </div>
+            <figcaption class="profile-portrait__caption">
+              <span class="profile-portrait__name">Nakul Krishna MR</span>
+              <span class="profile-portrait__meta">Kochi, Kerala</span>
+            </figcaption>
+          </figure>
 
-          <div class="about-cards">
-            <article class="info-card reveal">
-              <div class="info-card__top">
-                <span class="info-card__number" data-count-label="01">01</span>
-                <span class="info-card__rule" aria-hidden="true"></span>
-                <span class="info-card__tag">EDUCATION</span>
+          <div class="about-content">
+            <div class="about-narrative reveal">
+              <p class="lead-paragraph">
+                I'm Nakul Krishna MR, currently pursuing my Master of Computer Applications at Rajagiri College of Social Sciences.
+              </p>
+              <p>
+                I hold a Bachelor of Computer Applications degree from The Cochin College. My interests include software development, web technologies, database management and problem-solving.
+              </p>
+              <p>
+                I enjoy exploring new technologies, building practical projects and continuously improving my technical skills.
+              </p>
+              <div class="about-focus-strip">
+                <span class="about-focus-strip__label">CAREER FOCUS</span>
+                <span class="about-focus-strip__value">Software Development and IT</span>
               </div>
-              <h3 class="info-card__title">MCA, Rajagiri College of Social Sciences</h3>
-              <p class="info-card__meta">Expected 2027</p>
-            </article>
+            </div>
 
-            <article class="info-card reveal">
-              <div class="info-card__top">
-                <span class="info-card__number" data-count-label="02">02</span>
-                <span class="info-card__rule" aria-hidden="true"></span>
-                <span class="info-card__tag">BACKGROUND</span>
-              </div>
-              <h3 class="info-card__title">BCA, The Cochin College</h3>
-              <p class="info-card__meta">2024</p>
-            </article>
+            <div class="about-cards">
+              <article class="info-card reveal">
+                <div class="info-card__top">
+                  <span class="info-card__number" data-count-label="01">01</span>
+                  <span class="info-card__rule" aria-hidden="true"></span>
+                  <span class="info-card__tag">EDUCATION</span>
+                </div>
+                <h3 class="info-card__title">MCA, Rajagiri College of Social Sciences</h3>
+                <p class="info-card__meta">2026 – Expected 2028</p>
+              </article>
 
-            <article class="info-card reveal">
-              <div class="info-card__top">
-                <span class="info-card__number" data-count-label="03">03</span>
-                <span class="info-card__rule" aria-hidden="true"></span>
-                <span class="info-card__tag">LOCATION</span>
-              </div>
-              <h3 class="info-card__title">Kochi, Kerala, India</h3>
-              <p class="info-card__meta">Available for Software &amp; IT Roles</p>
-            </article>
+              <article class="info-card reveal">
+                <div class="info-card__top">
+                  <span class="info-card__number" data-count-label="02">02</span>
+                  <span class="info-card__rule" aria-hidden="true"></span>
+                  <span class="info-card__tag">BACKGROUND</span>
+                </div>
+                <h3 class="info-card__title">BCA, The Cochin College</h3>
+                <p class="info-card__meta">2024</p>
+              </article>
+
+              <article class="info-card reveal">
+                <div class="info-card__top">
+                  <span class="info-card__number" data-count-label="03">03</span>
+                  <span class="info-card__rule" aria-hidden="true"></span>
+                  <span class="info-card__tag">LOCATION</span>
+                </div>
+                <h3 class="info-card__title">Kochi, Kerala, India</h3>
+                <p class="info-card__meta">Available for Software &amp; IT Roles</p>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -347,32 +389,54 @@
               <span class="timeline-item__dot"></span>
             </div>
 
-            <div class="timeline-card">
-              <div class="timeline-card__header">
-                <div>
-                  <span class="status-pill">
-                    <span class="status-pill__dot" aria-hidden="true"></span>
-                    Currently Working
-                  </span>
-                  <h3 class="timeline-card__role">Site Engineer Supervisor</h3>
-                  <p class="timeline-card__org">Voyager Marine Service</p>
+            <div class="timeline-card timeline-card--with-media">
+              <div class="timeline-card__content">
+                <div class="timeline-card__header">
+                  <div>
+                    <span class="status-pill">
+                      <span class="status-pill__dot" aria-hidden="true"></span>
+                      Currently Working
+                    </span>
+                    <h3 class="timeline-card__role">Site Engineer Supervisor</h3>
+                    <p class="timeline-card__org">Voyager Marine Service</p>
+                  </div>
+                  <div class="timeline-card__assignment">
+                    <span class="meta-label">WORK ASSIGNMENT</span>
+                    <span class="meta-value">CSL-ISRF</span>
+                  </div>
                 </div>
-                <div class="timeline-card__assignment">
-                  <span class="meta-label">WORK ASSIGNMENT</span>
-                  <span class="meta-value">CSL-ISRF</span>
+
+                <!--
+                  Editable slot for future verified responsibilities & tenure:
+                  <ul class="timeline-card__details">
+                    <li>Add verified responsibility here.</li>
+                  </ul>
+                -->
+                <div class="timeline-card__space" aria-label="Role summary placeholder">
+                  <span class="timeline-card__divider" aria-hidden="true"></span>
+                  <p class="timeline-card__note">Role details and key responsibilities can be expanded here as documented.</p>
                 </div>
               </div>
 
-              <!--
-                Editable slot for future verified responsibilities & tenure:
-                <ul class="timeline-card__details">
-                  <li>Add verified responsibility here.</li>
-                </ul>
-              -->
-              <div class="timeline-card__space" aria-label="Role summary placeholder">
-                <span class="timeline-card__divider" aria-hidden="true"></span>
-                <p class="timeline-card__note">Role details and key responsibilities can be expanded here as documented.</p>
-              </div>
+              <figure class="experience-media">
+                <div class="experience-media__frame">
+                  <img
+                    src="assets/images/experience-csl-isrf.jpg"
+                    alt="Indian Coast Guard vessel in drydock at the CSL-ISRF work assignment site"
+                    class="experience-media__img"
+                    width="896"
+                    height="1190"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="media-corner media-corner--tl" aria-hidden="true"></span>
+                  <span class="media-corner media-corner--br" aria-hidden="true"></span>
+                </div>
+                <figcaption class="experience-media__caption">
+                  <span class="experience-media__label">CSL-ISRF</span>
+                  <span class="experience-media__meta">Indian Coast Guard Vessel</span>
+                </figcaption>
+              </figure>
             </div>
           </article>
         </div>
@@ -516,7 +580,8 @@
                     <span class="status-pill__dot" aria-hidden="true"></span>
                     Currently Pursuing
                   </span>
-                  <span class="meta-value">Expected Graduation: 2027</span>
+                  <span class="meta-value">Expected Graduation: 2028</span>
+                  <span class="meta-subvalue">2026 – 2028</span>
                 </div>
               </div>
             </div>
@@ -548,8 +613,12 @@
             <div class="timeline-card timeline-card--compact">
               <div class="timeline-card__header">
                 <div>
-                  <span class="meta-label">SCHOOL</span>
-                  <h3 class="timeline-card__role">St. Ignatious Computer Science</h3>
+                  <span class="meta-label">HIGHER SECONDARY</span>
+                  <h3 class="timeline-card__role">Computer Science</h3>
+                  <p class="timeline-card__org">St. Ignatius Higher Secondary School, Kanjirappally</p>
+                </div>
+                <div class="timeline-card__assignment">
+                  <span class="meta-value">Completed</span>
                 </div>
               </div>
             </div>
